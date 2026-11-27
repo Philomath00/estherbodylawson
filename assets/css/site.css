@@ -8,6 +8,10 @@
 }
 
 *{box-sizing:border-box}
+/* Elements toggled via the `hidden` attribute also carry an inline `style="display:..."`
+   (ported from the design export). An inline style otherwise beats the UA [hidden] rule,
+   so without !important here, setting .hidden = true/false has no visual effect. */
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{
   margin:0;background:var(--bg);color:var(--ink);

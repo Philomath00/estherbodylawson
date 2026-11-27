@@ -104,19 +104,22 @@
   /* ---- Testimonial carousel ---- */
   var tWrap = document.querySelector('[data-testimonials]');
   if (tWrap) {
+    var quotes = Array.prototype.slice.call(tWrap.querySelectorAll('[data-t-quote]'));
     var slides = Array.prototype.slice.call(tWrap.querySelectorAll('[data-t-slide]'));
     var dots = Array.prototype.slice.call(tWrap.querySelectorAll('[data-t-dot]'));
     var countEl = tWrap.querySelector('[data-t-count]');
+    var total = slides.length;
     var cur = 0;
     function showT(i) {
-      cur = (i + slides.length) % slides.length;
+      cur = (i + total) % total;
+      quotes.forEach(function (q, idx) { q.hidden = idx !== cur; });
       slides.forEach(function (s, idx) { s.hidden = idx !== cur; });
       dots.forEach(function (d, idx) {
         var on = idx === cur;
         d.style.width = on ? '28px' : '8px';
         d.style.background = on ? '#151515' : '#D2CECC';
       });
-      if (countEl) countEl.textContent = '0' + (cur + 1) + ' / 0' + slides.length;
+      if (countEl) countEl.textContent = '0' + (cur + 1) + ' / 0' + total;
     }
     dots.forEach(function (d, idx) { d.addEventListener('click', function () { showT(idx); }); });
     var prevBtn = tWrap.querySelector('[data-t-prev]');
