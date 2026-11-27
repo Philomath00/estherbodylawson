@@ -96,3 +96,18 @@ git push
 ```
 
 Hostinger will pick up the push and redeploy automatically — no manual file uploads needed.
+
+## 7. Cache-busting for CSS/JS
+
+Hostinger serves `assets/css/site.css`, `assets/js/site.js` and `assets/js/analytics.js` through
+its edge CDN (hcdn) with a 30-day `Cache-Control: max-age`. The CDN does **not** automatically
+detect that these files changed on a redeploy — it keeps serving the old cached copy at the same
+URL until that cache entry expires or is purged.
+
+To avoid needing a manual "Purge Cache" in hPanel after every CSS/JS change, every page loads
+these three files with a version query string, e.g. `/assets/css/site.css?v=2`. **Whenever you
+(or a future edit) change `site.css`, `site.js`, or `analytics.js`, bump that `?v=N` number on
+every reference across all pages** (a one-line `sed` across all `*.html` files, or ask the
+assistant to do it). A different query string is a different URL as far as the CDN is concerned,
+so the new version is fetched fresh immediately — no purge needed. HTML pages themselves are
+already set to never cache (see `.htaccess`), so they don't need this.
