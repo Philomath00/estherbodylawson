@@ -2,7 +2,8 @@
    Design tokens ported 1:1 from the Claude Design export (HANDOFF.md). */
 
 :root{
-  --bg:#F8F6F5; --ink:#151515; --accent:#A18BE8; --accent-soft:#E9E3FB;
+  --bg:#F8F6F5; --ink:#000000; --accent:#8A5CF6; --accent-soft:#E6DCFB;
+  --burnt:#B3432B; --burnt-soft:#F3E1DC;
   --card:#FFFFFF; --muted:#B1ADAB; --body:#4a4644; --hair:#E4E0DE; --hair-soft:#ECE8E6;
   --error:#B3261E; --error-bg:#FBEAE8; --error-border:#E7B4AE;
 }
@@ -18,11 +19,11 @@ body{
   font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
 a{color:var(--ink);text-decoration:none}
-a:hover{color:#6E57C9}
+a:hover{color:#5B3AA8}
 img{max-width:100%}
 button{font-family:inherit}
 *:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-::selection{background:var(--accent);color:var(--ink)}
+::selection{background:var(--burnt);color:#FFFFFF}
 
 .skip-link{
   position:absolute;left:-9999px;top:0;z-index:100;background:var(--ink);color:var(--bg);
@@ -104,7 +105,7 @@ button{font-family:inherit}
 .footer-brand span{font-weight:700;font-size:18px;line-height:1.05}
 .footer-nav{display:flex;flex-wrap:wrap;gap:10px 28px}
 .footer-nav a{font-size:16px;font-weight:600;transition:color .3s}
-.footer-nav a:hover{color:#6E57C9}
+.footer-nav a:hover{color:#5B3AA8}
 .footer-bottom{
   display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:24px;
   border-top:1px solid var(--hair);font-size:14px;color:#5d5957;
@@ -125,7 +126,7 @@ button{font-family:inherit}
 /* Pills / tags / cards shared */
 .pill-tag{height:38px;display:flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--ink);font-size:14px;font-weight:600}
 .eyebrow{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase}
-.eyebrow .dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.eyebrow .dot{width:10px;height:10px;border-radius:50%;background:var(--burnt)}
 
 /* Accordions (native <details>) */
 details.acc{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}

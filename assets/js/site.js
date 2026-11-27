@@ -117,7 +117,7 @@
       dots.forEach(function (d, idx) {
         var on = idx === cur;
         d.style.width = on ? '28px' : '8px';
-        d.style.background = on ? '#151515' : '#D2CECC';
+        d.style.background = on ? '#000000' : '#D2CECC';
       });
       if (countEl) countEl.textContent = '0' + (cur + 1) + ' / 0' + total;
     }
@@ -138,7 +138,7 @@
     shotBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         shotBtns.forEach(function (b) { b.style.background = 'transparent'; });
-        btn.style.background = '#A18BE8';
+        btn.style.background = '#8A5CF6';
         if (shotImg) { shotImg.src = btn.getAttribute('data-shot-src'); shotImg.alt = btn.getAttribute('data-shot-alt'); }
         if (shotUrl) shotUrl.textContent = btn.getAttribute('data-shot-domain');
       });
@@ -214,7 +214,7 @@
       var url = window.location.href;
       var done = function () {
         btn.textContent = 'Link copied';
-        btn.style.background = '#A18BE8';
+        btn.style.background = '#8A5CF6';
         setTimeout(function () { btn.textContent = defaultLabel; btn.style.background = 'transparent'; }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
